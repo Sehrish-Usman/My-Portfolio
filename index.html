@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sahresh Kunth | Full Stack Web Developer Portfolio</title>
+  
+  <!-- Inter & JetBrains Mono Fonts for a Premium Look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* --- CSS VARIABLES & THEMING --- */
+    :root {
+      --bg-gradient: radial-gradient(circle at 0% 0%, #0f172a 0%, #020617 100%);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      
+      /* Color Theme Matrix */
+      --brand-blue: #3b82f6;
+      --brand-purple: #a855f7;
+      --brand-cyan: #06b6d4;
+      --gradient-primary: linear-gradient(135deg, var(--brand-blue), var(--brand-purple), var(--brand-cyan));
+      
+      /* Glassmorphism Specs */
+      --glass-bg: rgba(15, 23, 42, 0.45);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --glass-glow: rgba(168, 85, 247, 0.15);
+    }
+
+    /* --- BASE RESET & LAYOUT --- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    section {
+      padding: 6rem 0 2rem 0;
+    }
+
+    /* --- GLASSMORPHISM TOOLKIT --- */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 2.5rem;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .glass-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(168, 85, 247, 0.3);
+      box-shadow: 0 20px 40px var(--glass-glow);
+    }
+
+    /* --- TYPOGRAPHY & GRADIENTS --- */
+    .gradient-text {
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 1rem;
+      letter-spacing: -0.05em;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 4rem auto;
+    }
+
+    /* --- FIXED NAVIGATION --- */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 70px;
+      background: rgba(2, 6, 23, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--glass-border);
+      z-index: 1000;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 100%;
+    }
+
+    .logo {
+      font-weight: 900;
+      font-size: 1.4rem;
+      letter-spacing: -0.03em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--brand-cyan);
+    }
+
+    /* Hidden Checkbox for Mobile Sidebar Animation (No JS needed) */
+    #menu-toggle {
+      display: none;
+    }
+
+    .menu-icon {
+      display: none;
+      cursor: pointer;
+      font-size: 1.5rem;
+      z-index: 1001;
+    }
+
+    /* --- HERO SECTION & TYPING ANIMATION --- */
+    .hero-wrapper {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 4rem;
+      align-items: center;
+      min-height: 85vh;
+    }
+
+    .hero-content h5 {
+      color: var(--brand-purple);
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-content h1 {
+      font-size: 4rem;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.04em;
+    }
+
+    /* Pure CSS Typing Effect */
+    .typing-container {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.75rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 3px solid var(--brand-cyan);
+      width: 25ch;
+      animation: typing 6s steps(25) infinite, blink 0.5s step-end infinite alternate;
+    }
+
+    @keyframes typing {
+      0%, 90%, 100% { width: 0; }
+      30%, 60% { width: 25ch; }
+    }
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .btn {
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    .btn-primary {
+      background: var(--gradient-primary);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--glass-border);
+      background: rgba(255,255,255,0.03);
+      color: var(--text-main);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+    }
+
+    .profile-glow {
+      position: relative;
+      width: 320px;
+      height: 320px;
+      background: var(--gradient-primary);
+      border-radius: 50%;
+      padding: 6px;
+      box-shadow: 0 0 50px rgba(59, 130, 246, 0.25);
+    }
+
+    .profile-avatar {
+      width: 100%;
+      height: 100%;
+      background: #020617;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+    }
+
+    /* --- ABOUT & EDUCATION GRID --- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .stat-card h4 {
+      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+    }
+
+    .stat-card p {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* --- SKILLS PROGRESS BARS --- */
+    .skills-wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+      display: grid;
+      gap: 2rem;
+    }
+
+    .skill-item {
+      width: 100%;
+    }
+
+    .skill-info {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .skill-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .skill-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--brand-blue), var(--brand-cyan));
+      border-radius: 10px;
+      width: 0;
+      /* Triggers smooth fill when area transitions */
+      animation: fillBars 2.5s cubic-bezier(0.1, 1, 0.1, 1) forwards;
+    }
+
+    @keyframes fillBars {
+      to { width: var(--level); }
+    }
+
+    /* --- SERVICES MATRIX --- */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card .icon {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-card h3 {
+      margin-bottom: 1rem;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* --- PORTFOLIO GALLERY --- */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 280px;
+    }
+
+    .tag-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tag {
+      background: rgba(168, 85, 247, 0.1);
+      color: var(--brand-purple);
+      padding: 0.25rem 0.75rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .project-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+    }
+
+    .project-links {
+      margin-top: auto;
+      display: flex;
+      gap: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .project-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .project-links a:hover {
+      color: var(--brand-cyan);
+    }
+
+    /* --- EXPERIENCE TIMELINE --- */
+    .timeline {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      border-left: 2px solid var(--glass-border);
+      padding-left: 2.5rem;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 3.5rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: calc(-2.5rem - 7px);
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--brand-cyan);
+      box-shadow: 0 0 10px var(--brand-cyan);
+    }
+
+    .timeline-date {
+      color: var(--brand-purple);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .timeline-item h3 {
+      margin: 0.25rem 0;
+      font-size: 1.3rem;
+    }
+
+    .timeline-location {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    /* --- TESTIMONIAL MATRIX --- */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .testimonial-card {
+      font-style: italic;
+    }
+
+    .author-info {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      font-style: normal;
+    }
+
+    .author-info h5 {
+      color: var(--brand-purple);
+      font-size: 1rem;
+    }
+
+    .author-info p {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    /* --- CONTACT SYSTEM --- */
+    .contact-form {
+      max-width: 550px;
+      margin: 0 auto;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .input-group label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .input-group input, 
+    .input-group textarea {
+      background: rgba(0,0,0,0.2);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 1rem;
+      color: var(--text-main);
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .input-group input:focus, 
+    .input-group textarea:focus {
+      border-color: var(--brand-purple);
+    }
+
+    .btn-submit {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    /* --- FOOTER SPEC --- */
+    footer {
+      border-top: 1px solid var(--glass-border);
+      padding: 2.5rem 0;
+      margin-top: 6rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .socials {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .socials a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .socials a:hover {
+      color: var(--brand-cyan);
+    }
+
+    /* --- RESPONSIVE MEDIA QUERIES --- */
+    @media (max-width: 968px) {
+      .hero-wrapper {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 3rem;
+      }
+      .hero-content h1 { font-size: 3rem; }
+      .typing-container { margin: 0 auto 2rem auto; }
+      .hero-buttons { justify-content: center; }
+      .about-grid, .testimonial-grid { grid-template-columns: 1fr; }
+      
+      /* Pure CSS Mobile Hamburger & Sidebar Mechanism */
+      .menu-icon { display: block; }
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 280px;
+        height: 100vh;
+        background: rgba(9, 15, 35, 0.98);
+        backdrop-filter: blur(20px);
+        flex-direction: column;
+        padding: 6rem 3rem;
+        transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        border-left: 1px solid var(--glass-border);
+      }
+      #menu-toggle:checked ~ .nav-links {
+        right: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FIXED NAVIGATION BAR -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <div class="logo"><span class="gradient-text">Sahresh.Dev</span></div>
+      <input type="checkbox" id="menu-toggle">
+      <label for="menu-toggle" class="menu-icon">≡</label>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    
+    <!-- HERO SECTION -->
+    <section id="hero">
+      <div class="hero-wrapper">
+        <div class="hero-content">
+          <h5>Welcome to my space</h5>
+          <h1>Hi, I am <span class="gradient-text">Sahresh Kunth</span></h1>
+          <div class="typing-container">Full Stack Web Developer</div>
+          <p style="color: var(--text-muted); margin-bottom: 2.5rem; max-width: 520px;">
+            Crafting exceptional digital ecosystems with clean logic and stunning UI architectures. Professional Developer with an advanced educational foundation.
+          </p>
+          <div class="hero-buttons">
+            <a href="#portfolio" class="btn btn-primary">View Portfolio</a>
+            <a href="#" class="btn btn-secondary">Download CV</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="profile-glow">
+            <div class="profile-avatar">💻</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT & EDUCATION SECTION -->
+    <section id="about">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-subtitle">A blend of academic depth and hands-on production engineering.</p>
+      <div class="about-grid">
+        <div class="glass-card">
+          <h3 style="margin-bottom: 1rem;">Passionate Developer & Academic Graduate</h3>
+          <p style="color: var(--text-muted); margin-bottom: 1rem;">
+            I construct modern, high-performance web systems. Possessing a solid foundational framework through my advanced degree studies, I translate complex logic parameters into optimized interactive environments.
+          </p>
+          <p style="color: var(--text-muted);">
+            My engineering strategy emphasizes writing scalable clean code architectures, fluid micro-interactions, and high-performance SEO standards.
+          </p>
+        </div>
+        <div class="stats-grid">
+          <div class="glass-card stat-card">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎓</div>
+            <h4>Education</h4>
+            <p class="gradient-text" style="font-weight:600;">Master's Degree</p>
+            <p>Advanced Computer Science & Web Architectures</p>
+          </div>
+          <div class="glass-card stat-card">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">💼</div>
+            <h4>Experience</h4>
+            <p class="gradient-text" style="font-weight:600;">Professional Track</p>
+            <p>Deploying real-world commercial scale platforms</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills">
+      <h2 class="section-title">Core Expertise</h2>
+      <p class="section-subtitle">Proficiency map based on production implementation hours.</p>
+      <div class="glass-card skills-wrapper">
+        <div class="skill-item">
+          <div class="skill-info"><span>React.js & Next.js</span></div>
+          <div class="skill-track"><div class="skill-bar" style="--level: 95%;"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>JavaScript (ES6+)</span></div>
+          <div class="skill-track"><div class="skill-bar" style="--level: 90%;"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>Node.js & Express.js</span></div>
+          <div class="skill-track"><div class="skill-bar" style="--level: 85%;"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>HTML5, CSS3 & Tailwind CSS</span></div>
+          <div class="skill-track"><div class="skill-bar" style="--level: 95%;"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>MongoDB / NoSQL Databases</span></div>
+          <div class="skill-track"><div class="skill-bar" style="--level: 80%;"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services">
+      <h2 class="section-title">Services Rendered</h2>
+      <p class="section-subtitle">Architectural solutions engineered for optimal digital operations.</p>
+      <div class="services-grid">
+        <div class="glass-card service-card">
+          <div class="icon">✨</div>
+          <h3>Frontend Systems</h3>
+          <p>Single Page Applications (SPAs) and Server-Side Rendered modules constructed using React/Next.js architectures.</p>
+        </div>
+        <div class="glass-card service-card">
+          <div class="icon">⚙️</div>
+          <h3>Backend Logic</h3>
+          <p>Robust, scale-ready server ecosystems powered by Node.js, Express, and structured relational/non-relational APIs.</p>
+        </div>
+        <div class="glass-card service-card">
+          <div class="icon">📱</div>
+          <h3>Fluid UI/UX Layouts</h3>
+          <p>Mobile-first rendering configurations with rigid responsive breakpoints and clean responsive components.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS PORTFOLIO GALLERY -->
+    <section id="portfolio">
+      <h2 class="section-title">Portfolio Gallery</h2>
+      <p class="section-subtitle">A selective preview of production deployments.</p>
+      <div class="portfolio-grid">
+        <div class="glass-card project-card">
+          <div>
+            <div class="tag-row"><span class="tag">Next.js</span><span class="tag">MongoDB</span></div>
+            <h3>Enterprise E-Commerce Hub</h3>
+            <p>High scalability system with complete processing architecture.</p>
+          </div>
+          <div class="project-links"><a href="#">Code Matrix</a><a href="#">Live Stage →</a></div>
+        </div>
+        <div class="glass-card project-card">
+          <div>
+            <div class="tag-row"><span class="tag">React.js</span><span class="tag">Node.js</span></div>
+            <h3>SaaS Realtime Panel</h3>
+            <p>Data parsing dashboard containing fluid analytic monitoring updates.</p>
+          </div>
+          <div class="project-links"><a href="#">Code Matrix</a><a href="#">Live Stage →</a></div>
+        </div>
+        <div class="glass-card project-card">
+          <div>
+            <div class="tag-row"><span class="tag">UI/UX</span><span class="tag">CSS Glow</span></div>
+            <h3>AI Automation Module</h3>
+            <p>Intelligent integration handling state workflows dynamically.</p>
+          </div>
+          <div class="project-links"><a href="#">Code Matrix</a><a href="#">Live Stage →</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE TIMELINE -->
+    <section id="experience">
+      <h2 class="section-title">Timeline Analytics</h2>
+      <p class="section-subtitle">Professional growth markers and milestones.</p>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">Present Track</div>
+          <h3>Senior Full Stack Consultant</h3>
+          <div class="timeline-location">Remote Dev Operations</div>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Architecting system migrations onto optimized modern frameworks.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Previous Track</div>
+          <h3>Professional Web Developer</h3>
+          <div class="timeline-location">Tech Agencies Ecosystem</div>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Constructed custom business web software layers with zero runtime anomalies.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">Academic Frame</div>
+          <h3>Master's Degree Graduation</h3>
+          <div class="timeline-location">University Systems</div>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Deep logic development, algorithmic scaling structures and data models.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section id="testimonials">
+      <h2 class="section-title">Client Review Matrix</h2>
+      <p class="section-subtitle">Feedback directly from system product owners.</p>
+      <div class="testimonial-grid">
+        <div class="glass-card testimonial-card">
+          "Sahresh reconstructed our digital workflow architecture beautifully. Production rendering execution speeds increased drastically."
+          <div class="author-info">
+            <h5>Alexander V.</h5>
+            <p>CTO, CloudScale Solutions</p>
+          </div>
+        </div>
+        <div class="glass-card testimonial-card">
+          "Highly intuitive execution paradigms. The clean architecture components of our framework integrations are very easy to maintain."
+          <div class="author-info">
+            <h5>Elena R.</h5>
+            <p>Product Manager, InnovateX</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <section id="contact">
+      <h2 class="section-title">Establish Connection</h2>
+      <p class="section-subtitle">Drop a communication packet regarding architectural inquiries.</p>
+      <div class="glass-card">
+        <form class="contact-form" action="#" method="POST" onsubmit="alert('Message Sent!'); return false;">
+          <div class="input-group">
+            <label>Identification Tag (Name)</label>
+            <input type="text" required placeholder="John Doe">
+          </div>
+          <div class="input-group">
+            <label>Communication Routing (Email)</label>
+            <input type="email" required placeholder="john@example.com">
+          </div>
+          <div class="input-group">
+            <label>Message Payload</label>
+            <textarea rows="5" required placeholder="Type your message here..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-submit">Dispatch Message →</button>
+        </form>
+        <p style="color: var(--text-muted); margin-top:1rem; text-align:center;">Or email me directly: <a href="mailto:muzairds16@gmail.com" style="color:var(--brand-cyan); text-decoration:none;">muzairds16@gmail.com</a></p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-wrapper">
+      <div>© 2026 Sahresh Kunth. All structural system rights reserved.</div>
+      <div class="socials">
+        <a href="#">GitHub</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Twitter</a>
+        <a href="mailto:muzairds16@gmail.com">muzairds16@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
